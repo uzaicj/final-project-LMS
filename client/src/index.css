@@ -1,8 +1,4 @@
-
-#root {
-  min-height: 100vh;
-}
-
-main {
-  width: 100%;
-}
+@import './vendor/normalize.css';
+@import './vendor/fonts.css';
+@import './blocks/variables.css';
+@import './blocks/page.css';

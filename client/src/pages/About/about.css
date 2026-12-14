@@ -1,0 +1,234 @@
+
+/* Contenedor principal */
+.about__container {
+  width: min(calc(100% - 48px), var(--reading-max-width));
+  margin: 0 auto;
+  padding: var(--space-12) 0;
+}
+
+/* Título principal */
+.about__container > h1 {
+  margin: 0 0 var(--space-8);
+  color: var(--color-text);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+  text-align: center;
+}
+
+/* Presentación */
+.about__presentation {
+  margin-bottom: var(--space-8);
+  padding: var(--space-6);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.about__presentation p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+}
+
+/* Formación académica y experiencia */
+.about__education,
+.about__experience,
+.about__purpose,
+.about__technologies,
+.about__repository {
+  margin-bottom: var(--space-6);
+}
+
+/* Elementos desplegables */
+.about__education details,
+.about__experience details {
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Encabezados desplegables */
+.about__education summary,
+.about__experience summary {
+  padding: var(--space-4) var(--space-6);
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.about__education summary:hover,
+.about__experience summary:hover {
+  background-color: var(--color-background);
+}
+
+.about__education summary:focus-visible,
+.about__experience summary:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -3px;
+}
+
+/* Contenido de cada registro */
+.about__education article,
+.about__experience article {
+  margin: 0 var(--space-6) var(--space-4);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-left: 3px solid var(--color-progress);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background);
+}
+
+.about__education article:first-of-type,
+.about__experience article:first-of-type {
+  margin-top: var(--space-4);
+}
+
+.about__education article h3,
+.about__experience article h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+}
+
+.about__education article p,
+.about__experience article p {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+}
+
+.about__education article p:last-child,
+.about__experience article p:last-child {
+  margin-bottom: 0;
+}
+
+/* Propósito del proyecto */
+.about__purpose,
+.about__technologies,
+.about__repository {
+  padding: var(--space-6);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.about__purpose h2,
+.about__technologies h2,
+.about__repository h2 {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+}
+
+.about__purpose p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+}
+
+/* Tecnologías */
+.about__technologies ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about__technologies li {
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Repositorio */
+.about__repository a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-6);
+  border: var(--border-width) solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.about__repository a:hover {
+  border-color: #172f70;
+  background-color: #172f70;
+}
+
+.about__repository a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .about__container {
+    width: min(calc(100% - 32px), var(--reading-max-width));
+    padding: var(--space-8) 0;
+  }
+
+  .about__container > h1 {
+    margin-bottom: var(--space-6);
+    font-size: var(--font-size-2xl);
+  }
+
+  .about__presentation,
+  .about__purpose,
+  .about__technologies,
+  .about__repository {
+    padding: var(--space-4);
+  }
+
+  .about__education summary,
+  .about__experience summary {
+    padding: var(--space-4);
+    font-size: var(--font-size-base);
+  }
+
+  .about__education article,
+  .about__experience article {
+    margin-right: var(--space-3);
+    margin-left: var(--space-3);
+    padding: var(--space-3);
+  }
+
+  .about__purpose h2,
+  .about__technologies h2,
+  .about__repository h2 {
+    font-size: var(--font-size-lg);
+  }
+
+  .about__repository a {
+    width: 100%;
+    text-align: center;
+  }
+}
