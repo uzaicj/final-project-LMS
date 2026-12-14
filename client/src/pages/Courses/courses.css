@@ -1,0 +1,183 @@
+
+.courses {
+  width: min(calc(100% - 48px), var(--content-max-width));
+  margin: 0 auto;
+  padding: var(--space-12) 0;
+}
+
+/* Encabezado */
+.courses__title {
+  margin: 0 0 var(--space-8);
+  color: var(--color-text);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+  text-align: center;
+}
+
+/* Descripción */
+.courses__description {
+  max-width: 760px;
+  margin: 0 auto var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-base);
+  text-align: center;
+}
+
+/* Filtro por nivel */
+.courses__filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.courses__filter-label {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.courses__filter-select {
+  min-width: 190px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.courses__filter-select:hover {
+  border-color: var(--color-primary);
+  background-color: #f8fafc;
+}
+
+.courses__filter-select:focus {
+  border-color: var(--color-primary);
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Opciones del selector */
+.courses__filter-select option {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.courses__filter-select option:checked {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+/* Cuadrícula de tarjetas */
+.courses__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--space-6);
+}
+
+/* Estado vacío */
+.courses__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-6);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.courses__empty-title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+}
+
+.courses__empty-description {
+  max-width: 520px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+}
+
+/* Botón para restablecer el filtro */
+.courses__reset-button {
+  min-height: 44px;
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border: var(--border-width) solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.courses__reset-button:hover {
+  border-color: #172f70;
+  background-color: #172f70;
+}
+
+.courses__reset-button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .courses {
+    width: min(calc(100% - 32px), var(--content-max-width));
+    padding: var(--space-8) 0;
+  }
+
+  .courses__title {
+    margin-bottom: var(--space-6);
+    font-size: var(--font-size-xl);
+  }
+
+  .courses__description {
+    margin-bottom: var(--space-6);
+    font-size: var(--font-size-base);
+  }
+
+  .courses__filter {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+
+  .courses__filter-select {
+    width: 100%;
+  }
+
+  .courses__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .courses__empty {
+    padding: var(--space-8) var(--space-4);
+  }
+}

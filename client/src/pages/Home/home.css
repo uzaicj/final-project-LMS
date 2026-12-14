@@ -1,0 +1,288 @@
+
+/* ==============================
+  HOME - CONTENEDOR GENERAL
+============================== */
+
+.home {
+  width: 100%;
+  background-color: var(--color-background);
+}
+
+.home__container {
+  width: min(100% - 48px, var(--content-max-width));
+  margin: 0 auto;
+}
+
+
+/* ==============================
+  HERO
+============================== */
+
+.home__hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 480px;
+  padding: var(--space-12) 0;
+  background-color: var(--color-background);
+  text-align: center;
+}
+
+.home__hero .home__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home__title {
+  max-width: 760px;
+  margin-bottom: var(--space-4);
+  color: var(--color-primary);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.home__description {
+  max-width: 600px;
+  margin-bottom: var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-base);
+}
+
+.home__button,
+.home__cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-6);
+  border: var(--border-width) solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.home__button:hover,
+.home__cta-button:hover {
+  border-color: #172f70;
+  background-color: #172f70;
+  transform: translateY(-2px);
+}
+
+.home__button:focus-visible,
+.home__cta-button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+
+/* ==============================
+  BENEFICIOS
+============================== */
+
+.home__benefits {
+  padding: var(--space-12) 0;
+  background-color: var(--color-surface);
+}
+
+.home__section-title {
+  margin-bottom: var(--space-8);
+  color: var(--color-text);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+  text-align: center;
+}
+
+.home__benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.home__benefit {
+  padding: var(--space-6);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.home__benefit-title {
+  margin-bottom: var(--space-3);
+  color: var(--color-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+}
+
+.home__benefit-description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+}
+
+
+/* ==============================
+  LLAMADA A LA ACCIÓN
+============================== */
+
+.home__cta {
+  padding: var(--space-12) 0;
+  background-color: var(--color-primary);
+  text-align: center;
+}
+
+.home__cta .home__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home__cta-title {
+  max-width: 760px;
+  margin-bottom: var(--space-4);
+  color: var(--color-surface);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+}
+
+.home__cta-description {
+  max-width: 600px;
+  margin-bottom: var(--space-6);
+  color: var(--color-surface);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+}
+
+.home__cta-button {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.home__cta-button:hover {
+  border-color: #d97706;
+  background-color: #d97706;
+}
+
+
+/* ==============================
+  RESPONSIVE
+============================== */
+
+@media (max-width: 767px) {
+  .home__container {
+    width: min(100% - 32px, var(--content-max-width));
+  }
+
+  .home__hero {
+    min-height: 400px;
+    padding: var(--space-8) 0;
+  }
+
+  .home__title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .home__description {
+    font-size: var(--font-size-base);
+  }
+
+  .home__benefits,
+  .home__cta {
+    padding: var(--space-8) 0;
+  }
+
+  .home__benefits-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .home__section-title,
+  .home__cta-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .home__benefit {
+    padding: var(--space-4);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .home__benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==============================
+  CURSOS DESTACADOS
+============================== */
+
+
+.home__courses {
+  padding: var(--space-12) 0;
+  background-color: var(--color-background);
+}
+
+.home__courses-description {
+  max-width: 600px;
+  margin: calc(var(--space-4) * -1) auto var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  text-align: center;
+}
+
+.home__courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.home__courses-link {
+  display: block;
+  width: fit-content;
+  margin: var(--space-8) auto 0;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home__courses-link:hover {
+  color: #172f70;
+}
+
+.home__courses-link:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 767px) {
+  .home__courses {
+    padding: var(--space-8) 0;
+  }
+
+  .home__courses-description {
+    margin-bottom: var(--space-6);
+  }
+
+  .home__courses-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}

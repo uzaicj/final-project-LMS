@@ -1,0 +1,95 @@
+
+/* Página de error */
+.notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(calc(100% - 48px), var(--reading-max-width));
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: var(--space-12) 0;
+  text-align: center;
+}
+
+/* Código 404 */
+.notfound__code {
+  margin-bottom: var(--space-3);
+  color: var(--color-accent);
+  font-size: 5rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+/* Título */
+.notfound__title {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+}
+
+/* Descripción */
+.notfound__description {
+  max-width: 520px;
+  margin: 0 0 var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+}
+
+/* Enlace para volver al inicio */
+.notfound__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-6);
+  border: var(--border-width) solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.notfound__cta:hover {
+  border-color: #172f70;
+  background-color: #172f70;
+}
+
+.notfound__cta:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .notfound {
+    width: min(calc(100% - 32px), var(--reading-max-width));
+    min-height: 55vh;
+    padding: var(--space-8) 0;
+  }
+
+  .notfound__code {
+    font-size: 4rem;
+  }
+
+  .notfound__title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .notfound__description {
+    margin-bottom: var(--space-6);
+  }
+
+  .notfound__cta {
+    width: 100%;
+  }
+}

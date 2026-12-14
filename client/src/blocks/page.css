@@ -1,0 +1,35 @@
+/* ========================================
+  GLOBAL STYLES
+======================================== */
+
+html {
+  font-size: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-base);
+
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+/* ========================================
+  ROOT
+======================================== */
+
+#root {
+  min-height: 100vh;
+}
