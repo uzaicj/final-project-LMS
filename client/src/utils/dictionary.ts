@@ -13,23 +13,33 @@ export async function getWordDefinition(
     throw new Error('Escribe una palabra para buscar.');
   }
 
-  const response = await fetch(
-    `${DICTIONARY_API_URL}/${encodeURIComponent(normalizedWord)}`,
-  );
+  try {
+    const response = await fetch(
+      `${DICTIONARY_API_URL}/${encodeURIComponent(normalizedWord)}`,
+    );
 
-  if (!response.ok) {
-    if (response.status === 404) {
+    if (!response.ok) {
+      if (response.status === 404) {
+        throw new Error(
+          'No encontramos esa palabra. Verifica la escritura e inténtalo de nuevo.',
+        );
+      }
+
       throw new Error(
-        'No encontramos esa palabra. Verifica la escritura e inténtalo de nuevo.',
+        'Algo salió mal con la solicitud. Puede ser un problema de conexión o del servidor. Inténtalo de nuevo más tarde.',
       );
     }
 
+    const data: DictionaryEntry[] = await response.json();
+
+    return data;
+  } catch (error) {
+    if (error instanceof Error && error.message.startsWith('No encontramos')) {
+      throw error;
+    }
+
     throw new Error(
-      'No fue posible consultar el diccionario. Inténtalo más tarde.',
+      'Algo salió mal con la solicitud. Puede ser un problema de conexión o del servidor. Inténtalo de nuevo más tarde.',
     );
   }
-
-  const data: DictionaryEntry[] = await response.json();
-
-  return data;
 }
