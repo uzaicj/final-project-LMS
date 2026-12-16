@@ -34,11 +34,21 @@ const exerciseSchema = new mongoose.Schema(
       type: Number,
       required: true,
       min: 0,
+      validate: {
+        validator: function (this: { options: string[] }, value: number) {
+          return Number.isInteger(value) && value < this.options.length;
+        },
+        message: 'La respuesta correcta debe ser un índice válido de las opciones.',
+      },
     },
     order: {
       type: Number,
       required: true,
       min: 1,
+      validate: {
+        validator: Number.isInteger,
+        message: 'El orden del ejercicio debe ser un número entero.',
+      },
     },
   },
   { _id: false },
@@ -73,6 +83,10 @@ const lessonSchema = new mongoose.Schema(
       type: Number,
       required: true,
       min: 1,
+      validate: {
+        validator: Number.isInteger,
+        message: 'El orden de la lección debe ser un número entero.',
+      },
     },
   },
   {

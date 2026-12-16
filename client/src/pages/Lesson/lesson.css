@@ -1,0 +1,108 @@
+
+.lesson {
+  width: min(100% - 2rem, 900px);
+  margin: 0 auto;
+  padding: 2.5rem 0 4rem;
+}
+
+.lesson__header {
+  margin-bottom: 2.5rem;
+}
+
+.lesson__back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: #1e3a8a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lesson__back-link:hover {
+  text-decoration: underline;
+}
+
+.lesson__number {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.lesson__title {
+  margin: 0 0 0.75rem;
+  color: #1e293b;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.lesson__description {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.lesson__content,
+.lesson__exercises {
+  margin-bottom: 2.5rem;
+}
+
+.lesson__section-title {
+  margin: 0 0 1.25rem;
+  color: #1e293b;
+  font-size: 1.5rem;
+}
+
+.lesson__content-section {
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #fff;
+}
+
+.lesson__content-heading {
+  margin: 0 0 0.75rem;
+  color: #1e3a8a;
+  font-size: 1.1rem;
+}
+
+.lesson__content-text {
+  margin: 0;
+  color: #334155;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.lesson__exercises-description {
+  margin: 0 0 1.25rem;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.lesson__exercises-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.lesson__message {
+  padding: 2rem 0;
+}
+
+.lesson__message h1 {
+  color: #1e293b;
+}
+
+.lesson__message p {
+  color: #64748b;
+}
+
+@media (max-width: 480px) {
+  .lesson {
+    width: min(100% - 1.5rem, 900px);
+    padding-top: 1.5rem;
+  }
+
+  .lesson__content-section {
+    padding: 1rem;
+  }
+}
