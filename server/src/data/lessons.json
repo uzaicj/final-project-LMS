@@ -1,0 +1,695 @@
+[
+  {
+    "courseKey": "a1-foundations",
+    "title": "Greetings and Introductions",
+    "description": "Aprende a saludar, presentarte y despedirte.",
+    "order": 1,
+    "content": [
+      {
+        "type": "text",
+        "content": "El saludo cambia según la hora: 'Good morning' (antes del mediodía), 'Good afternoon' (por la tarde) y 'Good evening' (al llegar de noche). 'Good night' se usa solo para despedirse por la noche o antes de dormir.\n\nPara presentarte puedes decir 'My name is Ana' o 'I'm Ana'."
+      },
+      {
+        "type": "vocabulary",
+        "content": "hello / hi: hola\ngoodbye / bye: adiós\nsee you later: hasta luego\nname: nombre. My name is Luis.\nHow are you?: ¿cómo estás?\nI'm fine, thank you: estoy bien, gracias\nNice to meet you: mucho gusto. Para responder: Nice to meet you, too."
+      },
+      {
+        "type": "example",
+        "content": "En la oficina:\nA: Good morning! My name is Carla.\nB: Hi, Carla. I'm Tom. Nice to meet you.\nA: Nice to meet you, too.\n\nEntre amigos:\nA: Hi, Sam. How are you?\nB: I'm fine, thank you. See you later!"
+      }
+    ],
+    "exercises": [
+      {
+        "question": "It is 9:00 in the morning. Choose the correct greeting.",
+        "options": [
+          "Good night.",
+          "Good morning.",
+          "Goodbye.",
+          "Good evening."
+        ],
+        "correctAnswer": 1,
+        "order": 1
+      },
+      {
+        "question": "Complete: 'Hello, my ___ is Ana.'",
+        "options": [
+          "meet",
+          "fine",
+          "name",
+          "later"
+        ],
+        "correctAnswer": 2,
+        "order": 2
+      },
+      {
+        "question": "Someone asks, 'How are you?' Choose the best answer.",
+        "options": [
+          "I'm fine, thank you.",
+          "My name is Luis.",
+          "See you later.",
+          "Good night."
+        ],
+        "correctAnswer": 0,
+        "order": 3
+      },
+      {
+        "question": "Someone says, 'Nice to meet you.' Choose the best answer.",
+        "options": [
+          "My name is fine.",
+          "Good night.",
+          "How are you later?",
+          "Nice to meet you, too."
+        ],
+        "correctAnswer": 3,
+        "order": 4
+      },
+      {
+        "question": "You are going to bed. What do you say?",
+        "options": [
+          "Good afternoon.",
+          "Good morning.",
+          "Good night.",
+          "Nice to meet you."
+        ],
+        "correctAnswer": 2,
+        "order": 5
+      }
+    ]
+  },
+  {
+    "courseKey": "a1-foundations",
+    "title": "Personal Information and the Verb To Be",
+    "description": "Habla de quién eres, de dónde vienes y a qué te dedicas.",
+    "order": 2,
+    "content": [
+      {
+        "type": "text",
+        "content": "El verbo 'to be' significa 'ser' o 'estar'.\n\nI am\nYou / We / They are\nHe / She / It is\n\nNegativo: se agrega 'not' después del verbo: I am not a doctor.\nPregunta: el verbo va antes del sujeto: Are you a student? Where are you from?\n\nLa edad se expresa con 'to be', no con 'have': I am 25 years old."
+      },
+      {
+        "type": "vocabulary",
+        "content": "student: estudiante. I am a student.\nteacher: maestro o maestra\ndoctor: médico o médica\nfrom: de (origen). I am from Mexico.\nyears old: años de edad\nWhere are you from?: ¿de dónde eres?\nWhat is your job?: ¿a qué te dedicas?"
+      },
+      {
+        "type": "example",
+        "content": "En una clase nueva:\nA: Are you a student?\nB: No, I'm not. I'm the teacher.\n\nAl conocer a alguien:\nA: Where are you from?\nB: I'm from Colombia. I'm 30 years old."
+      }
+    ],
+    "exercises": [
+      {
+        "question": "Complete: 'She ___ a teacher.'",
+        "options": [
+          "am",
+          "are",
+          "is",
+          "be"
+        ],
+        "correctAnswer": 2,
+        "order": 1
+      },
+      {
+        "question": "Complete: 'They ___ from Mexico.'",
+        "options": [
+          "are",
+          "is",
+          "am",
+          "be"
+        ],
+        "correctAnswer": 0,
+        "order": 2
+      },
+      {
+        "question": "Choose the correct negative sentence.",
+        "options": [
+          "I not am a doctor.",
+          "I am not a doctor.",
+          "I no am a doctor.",
+          "I am a not doctor."
+        ],
+        "correctAnswer": 1,
+        "order": 3
+      },
+      {
+        "question": "You want to know where a person is from. Choose the correct question.",
+        "options": [
+          "Where you are from?",
+          "Where is you from?",
+          "From where you is?",
+          "Where are you from?"
+        ],
+        "correctAnswer": 3,
+        "order": 4
+      },
+      {
+        "question": "Choose the correct sentence about age.",
+        "options": [
+          "I have 20 years old.",
+          "I am 20 years old.",
+          "I have 20 years.",
+          "I am 20 years."
+        ],
+        "correctAnswer": 1,
+        "order": 5
+      }
+    ]
+  },
+  {
+    "courseKey": "a1-foundations",
+    "title": "Numbers, Days and Everyday Vocabulary",
+    "description": "Practica números, días de la semana y objetos de uso diario.",
+    "order": 3,
+    "content": [
+      {
+        "type": "text",
+        "content": "Del 13 al 19, los números suelen terminar en '-teen' (thirteen, fifteen). Las decenas terminan en '-ty' (thirty, fifty).\n\nLos días de la semana siempre se escriben con mayúscula. Para decir en qué día ocurre algo se usa 'on': on Friday.\n\nMuchos plurales se forman agregando '-s': one book, two books."
+      },
+      {
+        "type": "vocabulary",
+        "content": "one, two, three, four, five: 1 a 5\nsix, seven, eight, nine, ten: 6 a 10\nfifteen: 15\ntwenty: 20\nfifty: 50\nMonday, Tuesday, Wednesday, Thursday: lunes a jueves\nFriday, Saturday, Sunday: viernes a domingo\nbook: libro\nphone: teléfono\nkey: llave\nbag: bolsa o mochila\ntoday / tomorrow: hoy / mañana"
+      },
+      {
+        "type": "example",
+        "content": "A: What day is it today?\nB: It's Monday.\n\nI have English class on Tuesday.\n\nThere is one phone and there are two keys in my bag."
+      }
+    ],
+    "exercises": [
+      {
+        "question": "Which number is 'fifteen'?",
+        "options": [
+          "5",
+          "50",
+          "15",
+          "51"
+        ],
+        "correctAnswer": 2,
+        "order": 1
+      },
+      {
+        "question": "Which day comes after Tuesday?",
+        "options": [
+          "Wednesday",
+          "Monday",
+          "Thursday",
+          "Sunday"
+        ],
+        "correctAnswer": 0,
+        "order": 2
+      },
+      {
+        "question": "Complete: 'I have class ___ Monday.'",
+        "options": [
+          "in",
+          "at",
+          "of",
+          "on"
+        ],
+        "correctAnswer": 3,
+        "order": 3
+      },
+      {
+        "question": "What is 'llave' in English?",
+        "options": [
+          "bag",
+          "key",
+          "book",
+          "phone"
+        ],
+        "correctAnswer": 1,
+        "order": 4
+      },
+      {
+        "question": "Choose the correct sentence.",
+        "options": [
+          "I have two book.",
+          "I have a books.",
+          "I have two books.",
+          "I have books two."
+        ],
+        "correctAnswer": 2,
+        "order": 5
+      }
+    ]
+  },
+  {
+    "courseKey": "a2-everyday",
+    "title": "Daily Routines and Present Simple",
+    "description": "Describe lo que haces normalmente y con qué frecuencia.",
+    "order": 1,
+    "content": [
+      {
+        "type": "text",
+        "content": "El presente simple se usa para rutinas y hábitos.\n\nCon he, she, it se agrega '-s' o '-es' al verbo: she works, he watches.\nNegativo: don't / doesn't + verbo base: He doesn't work.\nPregunta: Do / Does + sujeto + verbo base: Do you work?\n\nLos adverbios de frecuencia (always, usually, sometimes, never) normalmente van antes del verbo principal: I usually walk."
+      },
+      {
+        "type": "vocabulary",
+        "content": "wake up: despertarse. I wake up at 6:00.\nget up: levantarse\ntake a shower: bañarse\nhave breakfast: desayunar\ngo to work: ir al trabajo\nwatch TV: ver televisión\nalways: siempre\nusually: normalmente\nsometimes: a veces\nnever: nunca"
+      },
+      {
+        "type": "example",
+        "content": "I usually get up at 7:00 and take a shower.\n\nMy sister goes to work by bus. She never drives.\n\nA: Do you have breakfast at home?\nB: Yes, I do."
+      }
+    ],
+    "exercises": [
+      {
+        "question": "Complete: 'She ___ up at 6:00 every day.'",
+        "options": [
+          "wake",
+          "wakes",
+          "waking",
+          "to wake"
+        ],
+        "correctAnswer": 1,
+        "order": 1
+      },
+      {
+        "question": "Choose the correct negative sentence.",
+        "options": [
+          "He don't work on Sundays.",
+          "He doesn't works on Sundays.",
+          "He not works on Sundays.",
+          "He doesn't work on Sundays."
+        ],
+        "correctAnswer": 3,
+        "order": 2
+      },
+      {
+        "question": "Complete: '___ you have breakfast at home?'",
+        "options": [
+          "Do",
+          "Does",
+          "Are",
+          "Is"
+        ],
+        "correctAnswer": 0,
+        "order": 3
+      },
+      {
+        "question": "Complete: 'My brother ___ TV at night.'",
+        "options": [
+          "watch",
+          "watchs",
+          "watches",
+          "watching"
+        ],
+        "correctAnswer": 2,
+        "order": 4
+      },
+      {
+        "question": "Choose the correct sentence.",
+        "options": [
+          "I always drinks coffee in the morning.",
+          "I always drink coffee in the morning.",
+          "I am always drink coffee in the morning.",
+          "I drink always coffee in the morning."
+        ],
+        "correctAnswer": 1,
+        "order": 5
+      }
+    ]
+  },
+  {
+    "courseKey": "a2-everyday",
+    "title": "Talking About the Past — Past Simple",
+    "description": "Cuenta lo que hiciste ayer, el fin de semana o la semana pasada.",
+    "order": 2,
+    "content": [
+      {
+        "type": "text",
+        "content": "El pasado simple se usa para acciones terminadas en el pasado.\n\nLos verbos regulares agregan '-ed' o '-d': play → played. Los irregulares cambian de forma: go → went.\nNegativo: didn't + verbo base: I didn't go.\nPregunta: Did + sujeto + verbo base: Did you go?\n\nEl pasado de 'to be' es 'was' (I, he, she, it) y 'were' (you, we, they)."
+      },
+      {
+        "type": "vocabulary",
+        "content": "yesterday: ayer\nlast night: anoche\nlast week: la semana pasada\ntwo days ago: hace dos días\nplay → played: jugar\nstudy → studied: estudiar\ngo → went: ir\nhave → had: tener\neat → ate: comer\nsee → saw: ver\nbuy → bought: comprar"
+      },
+      {
+        "type": "example",
+        "content": "A: What did you do last weekend?\nB: I went to the park and played soccer.\n\nI didn't cook last night. We ate pizza.\n\nThe movie was great, and my friends were happy."
+      }
+    ],
+    "exercises": [
+      {
+        "question": "Complete: 'Yesterday, I ___ soccer with my friends.'",
+        "options": [
+          "play",
+          "plays",
+          "playing",
+          "played"
+        ],
+        "correctAnswer": 3,
+        "order": 1
+      },
+      {
+        "question": "What is the past simple of 'go'?",
+        "options": [
+          "went",
+          "goed",
+          "gone",
+          "goes"
+        ],
+        "correctAnswer": 0,
+        "order": 2
+      },
+      {
+        "question": "Choose the correct negative sentence.",
+        "options": [
+          "I didn't saw the movie.",
+          "I don't saw the movie.",
+          "I didn't see the movie.",
+          "I not saw the movie."
+        ],
+        "correctAnswer": 2,
+        "order": 3
+      },
+      {
+        "question": "Choose the correct question.",
+        "options": [
+          "Did you studied last night?",
+          "Did you study last night?",
+          "Do you studied last night?",
+          "Were you study last night?"
+        ],
+        "correctAnswer": 1,
+        "order": 4
+      },
+      {
+        "question": "Complete: 'We ___ at home last Sunday.'",
+        "options": [
+          "was",
+          "are",
+          "did",
+          "were"
+        ],
+        "correctAnswer": 3,
+        "order": 5
+      }
+    ]
+  },
+  {
+    "courseKey": "a2-everyday",
+    "title": "Food, Shopping and Making Requests",
+    "description": "Pide comida, pregunta precios y haz peticiones con amabilidad.",
+    "order": 3,
+    "content": [
+      {
+        "type": "text",
+        "content": "Para pedir algo con amabilidad usa 'Can I have...?', 'Could I have...?' (más formal) o 'I'd like...'. Agrega 'please'.\n\nPara preguntar precios: 'How much is...?' (singular) y 'How much are...?' (plural).\n\nUsa 'a' antes de un sonido consonante y 'an' antes de un sonido vocal: a sandwich, an apple."
+      },
+      {
+        "type": "vocabulary",
+        "content": "menu: menú. Can I see the menu, please?\nbill: cuenta\nprice: precio\nreceipt: recibo o comprobante\nbread: pan\nchicken: pollo\norange: naranja\nT-shirt: camiseta\nI'm looking for...: estoy buscando...\nHere you are: aquí tiene"
+      },
+      {
+        "type": "example",
+        "content": "En un café:\nA: Can I help you?\nB: Yes. I'd like a chicken sandwich, please.\nA: Here you are.\nB: Could I have the bill, please?\n\nEn una tienda:\nA: How much is this T-shirt?\nB: It's ten dollars."
+      }
+    ],
+    "exercises": [
+      {
+        "question": "Complete: 'How much ___ these apples?'",
+        "options": [
+          "is",
+          "are",
+          "am",
+          "be"
+        ],
+        "correctAnswer": 1,
+        "order": 1
+      },
+      {
+        "question": "Choose the most polite request.",
+        "options": [
+          "Could I have a glass of water, please?",
+          "Give me water.",
+          "I want water now.",
+          "Water. Bring it."
+        ],
+        "correctAnswer": 0,
+        "order": 2
+      },
+      {
+        "question": "You want to pay at a restaurant. What do you ask for?",
+        "options": [
+          "The menu",
+          "A fork",
+          "The bill",
+          "The bread"
+        ],
+        "correctAnswer": 2,
+        "order": 3
+      },
+      {
+        "question": "Complete: 'I'd like ___ orange, please.'",
+        "options": [
+          "a",
+          "some",
+          "any",
+          "an"
+        ],
+        "correctAnswer": 3,
+        "order": 4
+      },
+      {
+        "question": "A shop assistant says, 'Can I help you?' Choose the best answer.",
+        "options": [
+          "Yes, you can helping.",
+          "Yes, I'm looking for a T-shirt.",
+          "It is Monday.",
+          "I went yesterday."
+        ],
+        "correctAnswer": 1,
+        "order": 5
+      }
+    ]
+  },
+  {
+    "courseKey": "b1-professional",
+    "title": "Writing Professional Emails",
+    "description": "Aprende a escribir correos claros y formales.",
+    "order": 1,
+    "content": [
+      {
+        "type": "text",
+        "content": "Un correo formal suele tener saludo, motivo, petición y despedida.\n\nSaludo: 'Dear Mr. Smith' o 'Dear Ms. López'.\nMotivo: 'I am writing to...' + verbo base.\nPetición amable: 'Could you please...?' + verbo base.\nCierre: 'I look forward to...' + verbo con '-ing'.\nDespedida: 'Best regards' o 'Kind regards'."
+      },
+      {
+        "type": "vocabulary",
+        "content": "subject: asunto\nattached: adjunto. Please find the file attached.\ninquire: consultar o preguntar. I am writing to inquire about the price.\ninvoice: factura\ndeadline: fecha límite\nI look forward to...: quedo a la espera de...\nKind regards: saludos cordiales"
+      },
+      {
+        "type": "example",
+        "content": "Subject: Project deadline\n\nDear Mr. Brown,\nI am writing to ask about the project deadline. Could you please confirm the date? Please find our schedule attached.\nI look forward to hearing from you.\nKind regards,\nLaura"
+      }
+    ],
+    "exercises": [
+      {
+        "question": "Choose the best greeting for a formal email.",
+        "options": [
+          "Hey, López!",
+          "What's up, López?",
+          "Dear Ms. López,",
+          "Hi there, buddy,"
+        ],
+        "correctAnswer": 2,
+        "order": 1
+      },
+      {
+        "question": "Complete: 'I am writing to ___ about your services.'",
+        "options": [
+          "inquire",
+          "inquiring",
+          "inquired",
+          "inquires"
+        ],
+        "correctAnswer": 0,
+        "order": 2
+      },
+      {
+        "question": "Complete: 'Please find the report ___.'",
+        "options": [
+          "attach",
+          "attaching",
+          "attachment",
+          "attached"
+        ],
+        "correctAnswer": 3,
+        "order": 3
+      },
+      {
+        "question": "Choose the most professional request.",
+        "options": [
+          "Send me the invoice now.",
+          "Could you please send me the invoice?",
+          "I want the invoice. Hurry up.",
+          "Where's my invoice, man?"
+        ],
+        "correctAnswer": 1,
+        "order": 4
+      },
+      {
+        "question": "Complete: 'I look forward to ___ from you.'",
+        "options": [
+          "hear",
+          "heard",
+          "hearing",
+          "hears"
+        ],
+        "correctAnswer": 2,
+        "order": 5
+      }
+    ]
+  },
+  {
+    "courseKey": "b1-professional",
+    "title": "Participating in Meetings",
+    "description": "Da tu opinión, haz sugerencias y pide aclaraciones.",
+    "order": 2,
+    "content": [
+      {
+        "type": "text",
+        "content": "Para opinar: 'I think...' o 'In my opinion,...'.\nPara disentir con cortesía, reconoce primero la otra idea: 'I see your point, but...'.\n\nPara sugerir:\nLet's + verbo base: Let's start.\nWe could + verbo base: We could wait.\nHow about + verbo con '-ing': How about meeting on Friday?"
+      },
+      {
+        "type": "vocabulary",
+        "content": "agenda: orden del día\nitem: punto o tema\nschedule a meeting: programar una reunión\npostpone: posponer\nI agree: estoy de acuerdo\nI see your point: entiendo tu punto\nCould you repeat that?: ¿podrías repetirlo?"
+      },
+      {
+        "type": "example",
+        "content": "A: Let's start with the first item on the agenda.\nB: In my opinion, we should postpone the launch.\nC: I see your point, but our client expects it this month.\nA: How about launching a smaller version first?\nB: Sorry, could you repeat that, please?"
+      }
+    ],
+    "exercises": [
+      {
+        "question": "Choose the correct way to give an opinion.",
+        "options": [
+          "According to my opinion is we need more time.",
+          "I am opinion that we need more time.",
+          "In my opinion, we need more time.",
+          "In my opinion is we need more time."
+        ],
+        "correctAnswer": 2,
+        "order": 1
+      },
+      {
+        "question": "Which phrase shows polite disagreement?",
+        "options": [
+          "I see your point, but I'm not sure.",
+          "That is a stupid idea.",
+          "You are completely wrong.",
+          "Stop talking, please."
+        ],
+        "correctAnswer": 0,
+        "order": 2
+      },
+      {
+        "question": "Complete: 'How about ___ the meeting to Friday?'",
+        "options": [
+          "move",
+          "moving",
+          "moved",
+          "moves"
+        ],
+        "correctAnswer": 1,
+        "order": 3
+      },
+      {
+        "question": "Complete: 'Let's ___ with the first item on the agenda.'",
+        "options": [
+          "starting",
+          "to start",
+          "started",
+          "start"
+        ],
+        "correctAnswer": 3,
+        "order": 4
+      },
+      {
+        "question": "You didn't understand a colleague. What do you say?",
+        "options": [
+          "I agree with you.",
+          "Sorry, could you repeat that, please?",
+          "Let's finish the meeting.",
+          "That's a great idea."
+        ],
+        "correctAnswer": 1,
+        "order": 5
+      }
+    ]
+  },
+  {
+    "courseKey": "b1-professional",
+    "title": "Talking About Your Work Experience",
+    "description": "Habla de tu trayectoria en una entrevista o presentación profesional.",
+    "order": 3,
+    "content": [
+      {
+        "type": "text",
+        "content": "Presente perfecto: have / has + participio pasado.\nSe usa para experiencias sin fecha específica o situaciones que continúan: I have worked here for two years.\n\n'for' indica duración (for two years). 'since' indica el punto de inicio (since 2022).\n\nCon una fecha o momento terminado se usa el pasado simple: I finished my degree in 2020.\n\nPregunta: Have you ever...? Respuesta corta: Yes, I have. / No, I haven't."
+      },
+      {
+        "type": "vocabulary",
+        "content": "experience: experiencia\nskills: habilidades\ndegree: título universitario\nmanage a project: dirigir un proyecto\nlead a team (led, led): liderar un equipo\ndevelop (developed): desarrollar\nachievement: logro"
+      },
+      {
+        "type": "example",
+        "content": "Interviewer: Tell me about your experience.\nCandidate: I have worked in customer service since 2021. I have managed several projects. Last year, I led a team of five people.\nInterviewer: Have you ever worked abroad?\nCandidate: No, I haven't."
+      }
+    ],
+    "exercises": [
+      {
+        "question": "Complete: 'I ___ in marketing for five years, and I still work there.'",
+        "options": [
+          "work",
+          "am working",
+          "have worked",
+          "working"
+        ],
+        "correctAnswer": 2,
+        "order": 1
+      },
+      {
+        "question": "Complete: 'She has worked here ___ 2022.'",
+        "options": [
+          "since",
+          "for",
+          "during",
+          "ago"
+        ],
+        "correctAnswer": 0,
+        "order": 2
+      },
+      {
+        "question": "Complete: 'We have known this client ___ three months.'",
+        "options": [
+          "since",
+          "ago",
+          "from",
+          "for"
+        ],
+        "correctAnswer": 3,
+        "order": 3
+      },
+      {
+        "question": "Choose the correct sentence.",
+        "options": [
+          "I have finished my degree in 2020.",
+          "I finished my degree in 2020.",
+          "I have finish my degree in 2020.",
+          "I finishing my degree in 2020."
+        ],
+        "correctAnswer": 1,
+        "order": 4
+      },
+      {
+        "question": "An interviewer asks, 'Have you ever led a team?' Choose the best answer.",
+        "options": [
+          "Yes, I am. I lead a team yesterday.",
+          "Yes, I has. I have lead a team.",
+          "Yes, I have. I led a sales team last year.",
+          "Yes, I did have. I leading a team."
+        ],
+        "correctAnswer": 2,
+        "order": 5
+      }
+    ]
+  }
+]
