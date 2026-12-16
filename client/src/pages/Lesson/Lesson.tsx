@@ -4,7 +4,12 @@ import { Link, useParams } from 'react-router-dom';
 
 import api from '../../services/api';
 import Exercise from '../../components/Exercise/Exercise';
-import type { LessonData } from '../../types/lesson';
+import type {
+  ExerciseResult,
+  LessonAnswer,
+  LessonData,
+  SubmitAttemptResponse,
+} from '../../types/lesson';
 
 import './lesson.css';
 
@@ -18,13 +23,26 @@ function Lesson() {
   const { lessonId } = useParams();
 
   const [lesson, setLesson] = useState<LessonData | null>(null);
+  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [result, setResult] = useState<ExerciseResult | null>(null);
+
   const [isLoading, setIsLoading] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const [error, setError] = useState('');
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     let isActive = true;
 
     const fetchLesson = async () => {
+      setIsLoading(true);
+      setError('');
+      setSubmitError('');
+      setLesson(null);
+      setAnswers({});
+      setResult(null);
+
       if (!lessonId) {
         setError('El identificador de la lección no es válido.');
         setIsLoading(false);
@@ -61,6 +79,67 @@ function Lesson() {
     };
   }, [lessonId]);
 
+  const handleAnswerChange = (
+    order: number,
+    selectedAnswer: number,
+  ) => {
+    setAnswers((previousAnswers) => ({
+      ...previousAnswers,
+      [order]: selectedAnswer,
+    }));
+
+    setResult(null);
+    setSubmitError('');
+  };
+
+  const handleSubmit = async () => {
+    if (!lesson || !lessonId || isSubmitting) {
+      return;
+    }
+
+    const submittedAnswers: LessonAnswer[] = lesson.exercises.flatMap(
+      (exercise) => {
+        const selectedAnswer = answers[exercise.order];
+
+        return selectedAnswer === undefined
+          ? []
+          : [{ order: exercise.order, selectedAnswer }];
+      },
+    );
+
+    if (submittedAnswers.length !== lesson.exercises.length) {
+      setSubmitError('Responde todas las preguntas antes de evaluar.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitError('');
+    setResult(null);
+
+    try {
+      const response = await api.request<SubmitAttemptResponse>(
+        '/progress/attempts',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            lessonId,
+            answers: submittedAnswers,
+          }),
+        },
+      );
+
+      setResult(response.result);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : 'No fue posible evaluar tus respuestas. Inténtalo nuevamente.',
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   if (isLoading) {
     return (
       <main className="lesson">
@@ -83,6 +162,11 @@ function Lesson() {
       </main>
     );
   }
+
+  const answeredCount = Object.keys(answers).length;
+  const totalExercises = lesson.exercises.length;
+  const allAnswered =
+    totalExercises > 0 && answeredCount === totalExercises;
 
   return (
     <main className="lesson">
@@ -134,15 +218,62 @@ function Lesson() {
           Lee cada pregunta y selecciona la respuesta que consideres correcta.
         </p>
 
-        {lesson.exercises?.length > 0 ? (
-          <div className="lesson__exercises-list">
-            {lesson.exercises.map((exercise) => (
-              <Exercise
-                key={exercise.order}
-                exercise={exercise}
-              />
-            ))}
-          </div>
+        {totalExercises > 0 ? (
+          <>
+            <div className="lesson__exercises-list">
+              {lesson.exercises.map((exercise) => (
+                <Exercise
+                  key={exercise.order}
+                  exercise={exercise}
+                  selectedAnswer={answers[exercise.order]}
+                  onAnswerChange={handleAnswerChange}
+                  disabled={isSubmitting}
+                />
+              ))}
+            </div>
+
+            <p>
+              Preguntas respondidas: {answeredCount} de {totalExercises}
+            </p>
+
+            <button
+              className="lesson__submit-button"
+              type="button"
+              onClick={() => void handleSubmit()}
+              disabled={!allAnswered || isSubmitting}
+            >
+              {isSubmitting ? 'Evaluando...' : 'Evaluar respuestas'}
+            </button>
+
+            {submitError && (
+              <p role="alert" className="lesson__submit-error">
+                {submitError}
+              </p>
+            )}
+
+            {result && (
+              <section
+                className="lesson__result"
+                aria-live="polite"
+                aria-labelledby="lesson-result-title"
+              >
+                <h3 id="lesson-result-title">
+                  Resultado de tu evaluación
+                </h3>
+
+                <p>
+                  Obtuviste <strong>{result.score}%</strong> de calificación.
+                </p>
+
+                <p>
+                  Respuestas correctas: {result.correctCount} de{' '}
+                  {result.totalQuestions}.
+                </p>
+
+                <p>Tu progreso se guardó correctamente.</p>
+              </section>
+            )}
+          </>
         ) : (
           <p>Esta lección todavía no tiene ejercicios disponibles.</p>
         )}
@@ -152,3 +283,4 @@ function Lesson() {
 }
 
 export default Lesson;
+

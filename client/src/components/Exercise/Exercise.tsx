@@ -1,24 +1,28 @@
 
-import { useState } from 'react';
-
 import type { LessonExercise } from '../../types/lesson';
 
 import './exercise.css';
 
 type ExerciseProps = {
   exercise: LessonExercise;
+  selectedAnswer: number | undefined;
+  onAnswerChange: (order: number, selectedAnswer: number) => void;
+  disabled?: boolean;
 };
 
-function Exercise({ exercise }: ExerciseProps) {
-  const [selectedOption, setSelectedOption] = useState('');
-
+function Exercise({
+  exercise,
+  selectedAnswer,
+  onAnswerChange,
+  disabled = false,
+}: ExerciseProps) {
   return (
     <article className="exercise">
       <h3 className="exercise__question">
         {exercise.order}. {exercise.question}
       </h3>
 
-      <fieldset className="exercise__options">
+      <fieldset className="exercise__options" disabled={disabled}>
         <legend className="exercise__legend">
           Selecciona una respuesta
         </legend>
@@ -36,9 +40,9 @@ function Exercise({ exercise }: ExerciseProps) {
                 id={optionId}
                 type="radio"
                 name={`exercise-${exercise.order}`}
-                value={option}
-                checked={selectedOption === option}
-                onChange={() => setSelectedOption(option)}
+                value={index}
+                checked={selectedAnswer === index}
+                onChange={() => onAnswerChange(exercise.order, index)}
               />
 
               <span>{option}</span>
@@ -51,3 +55,5 @@ function Exercise({ exercise }: ExerciseProps) {
 }
 
 export default Exercise;
+
+
