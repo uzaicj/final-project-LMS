@@ -1,0 +1,85 @@
+
+import mongoose from 'mongoose';
+
+const contentSectionSchema = new mongoose.Schema(
+  {
+    type: {
+      type: String,
+      required: true,
+      enum: ['text', 'vocabulary', 'example'],
+    },
+    content: {
+      type: String,
+      required: true,
+    },
+  },
+  { _id: false },
+);
+
+const exerciseSchema = new mongoose.Schema(
+  {
+    question: {
+      type: String,
+      required: true,
+    },
+    options: {
+      type: [String],
+      required: true,
+      validate: {
+        validator: (options: string[]) => options.length >= 2,
+        message: 'Un ejercicio debe tener al menos dos opciones.',
+      },
+    },
+    correctAnswer: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    order: {
+      type: Number,
+      required: true,
+      min: 1,
+    },
+  },
+  { _id: false },
+);
+
+const lessonSchema = new mongoose.Schema(
+  {
+    course: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Course',
+      required: true,
+    },
+    title: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    description: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    content: {
+      type: [contentSectionSchema],
+      required: true,
+    },
+    exercises: {
+      type: [exerciseSchema],
+      required: true,
+    },
+    order: {
+      type: Number,
+      required: true,
+      min: 1,
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+const Lesson = mongoose.model('Lesson', lessonSchema);
+
+export default Lesson;
