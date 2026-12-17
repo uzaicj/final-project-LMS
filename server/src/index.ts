@@ -4,6 +4,9 @@ import connectDatabase from './config/database.js';
 
 const PORT = process.env.PORT || 3001;
 
+// Configuración para despliegues detrás de un proxy.
+app.set('trust proxy', 1);
+
 async function startServer(): Promise<void> {
   try {
     await connectDatabase();

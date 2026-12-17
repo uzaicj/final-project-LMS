@@ -1,109 +1,198 @@
-# English Learning Management System (LMS)
+# English LMS – Learning Management System
 
-## Descripción del proyecto
+A full-stack English Learning Management System designed to help students learn English through structured courses, interactive lessons, vocabulary activities, and exercises.
 
-English LMS es una plataforma web de aprendizaje de inglés diseñada para que los estudiantes puedan acceder a cursos, estudiar lecciones, practicar vocabulario y resolver ejercicios interactivos.
+## Project overview
 
-El proyecto busca ofrecer un entorno de aprendizaje sencillo y accesible, en el que los estudiantes puedan consultar su progreso y dar seguimiento a las lecciones completadas.
+English LMS is an educational web application where students can explore English courses, access lessons after signing in, complete exercises, and track their learning progress.
 
-Esta aplicación se desarrolla como proyecto final del programa Full Stack Developer de TripleTen.
+The platform includes public course information and private student features. Each student has an individual account and their progress is kept separate from other users.
 
-## Objetivo
+## Features
 
-Desarrollar una aplicación web Full Stack que permita gestionar una experiencia básica de aprendizaje de inglés mediante cursos, lecciones, ejercicios y seguimiento del progreso individual de cada estudiante.
+### Public features
+- Home page with an introduction to the platform.
+- Course catalog.
+- Course details.
+- About page.
+- User registration and login.
 
-## Funcionalidades principales del MVP
+### Student features
+- Protected access to lessons.
+- Interactive exercises with automatic evaluation.
+- Vocabulary lookup using the Free Dictionary API.
+- Personal dashboard.
+- Tracking of completed lessons and exercise attempts.
+- Individual student progress.
 
-- **Registro e inicio de sesión:** creación de cuentas y autenticación de estudiantes.
-- **Catálogo de cursos:** consulta pública de los cursos disponibles.
-- **Detalle de cursos:** descripción, nivel, objetivos y lista de lecciones.
-- **Lecciones:** acceso a contenido educativo estructurado para estudiantes autenticados.
-- **Vocabulario:** consulta de definiciones, pronunciación, ejemplos y audio cuando esté disponible.
-- **Ejercicios interactivos:** resolución de preguntas de opción múltiple y consulta de resultados.
-- **Seguimiento del progreso:** registro de lecciones completadas y resultados de ejercicios.
-- **Perfil del estudiante:** consulta de la información personal de la cuenta.
-- **Diseño responsive:** adaptación de la interfaz a diferentes tamaños de pantalla.
-- **Sobre el autor:** página informativa acerca del desarrollador.
-
-## Tecnologías
+## Technologies
 
 ### Frontend
 - React
 - TypeScript
 - Vite
 - React Router
+- CSS
 
 ### Backend
 - Node.js
 - Express
 - TypeScript
-
-### Base de datos
 - MongoDB
 - Mongoose
-
-### Autenticación y seguridad
 - JSON Web Tokens (JWT)
-- bcrypt
-- Validación de datos en tiempo de ejecución
+- bcryptjs
+- Zod
 
-### API externa
-- [Free Dictionary API](https://api.dictionaryapi.dev/)
+### External API
+- [Free Dictionary API](https://dictionaryapi.dev/)
 
-### Herramientas de desarrollo
-- Git
-- GitHub
-- npm
-
-## Estructura del proyecto
-
-El repositorio está organizado en dos aplicaciones principales:
+## Project structure
 
 ```text
 final-project-LMS/
 ├── client/
+│   ├── public/
 │   └── src/
-│       ├── components/
-│       ├── pages/
-│       ├── contexts/
-│       ├── hooks/
-│       ├── services/
-│       └── types/
-│
 ├── server/
 │   └── src/
-│       ├── controllers/
-│       ├── models/
-│       ├── routes/
-│       ├── middlewares/
-│       └── services/
-│
-├── README.md
-├── CONTRIBUTING.md
-└── .gitignore
+├── package.json
+└── README.md
 ```
 
-### Frontend (`client/`)
+## Getting started
 
-Contiene la aplicación React, las páginas, los componentes reutilizables, los contextos, los hooks, los servicios y los tipos utilizados en la interfaz.
+### Requirements
 
-### Backend (`server/`)
+- Node.js
+- npm
+- MongoDB Atlas account or a MongoDB database.
 
-Contiene el servidor Express, los modelos de datos, las rutas, los controladores, los middlewares y los servicios encargados de la lógica de negocio.
+### Installation
 
-## Roles de usuario
+Clone the repository:
 
-La aplicación contempla dos tipos de acceso:
+```bash
+git clone https://github.com/uzaicj/final-project-LMS.git
+```
 
-- **Visitante:** puede consultar la página principal, el catálogo de cursos, los detalles de los cursos y la información del autor. También puede registrarse e iniciar sesión.
-- **Estudiante:** además de las funcionalidades públicas, puede acceder a las lecciones, realizar ejercicios, consultar vocabulario y revisar su progreso y perfil personal.
+Enter the project directory:
 
-## Estado del proyecto
+```bash
+cd final-project-LMS
+```
 
-El proyecto se encuentra en fase de desarrollo como parte del proyecto final Full Stack de TripleTen.
+Install frontend dependencies:
 
-Las funcionalidades, tecnologías y estructura descritas corresponden al alcance planificado del MVP y podrán actualizarse conforme avance la implementación.
+```bash
+cd client
+npm install
+```
 
-## Autor
+Install backend dependencies:
 
-Proyecto desarrollado como parte del programa Full Stack Developer de TripleTen.
+```bash
+cd ../server
+npm install
+```
+
+### Environment variables
+
+Create a `.env` file inside the `server` directory using `.env.example` as a reference.
+
+Required backend variables:
+
+```env
+PORT=3001
+NODE_ENV=development
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+CLIENT_URL=http://localhost:5173
+```
+
+Create a `.env` file inside the `client` directory with:
+
+```env
+VITE_API_URL=http://localhost:3001
+```
+
+Do not commit `.env` files or expose credentials in the repository.
+
+### Running locally
+
+Open two terminals from the project root.
+
+Start the backend:
+
+```bash
+npm run dev:server
+```
+
+Start the frontend:
+
+```bash
+npm run dev:client
+```
+
+The frontend will be available at:
+
+`http://localhost:5173`
+
+The backend will be available at:
+
+`http://localhost:3001`
+
+Health check:
+
+`http://localhost:3001/health`
+
+## Available scripts
+
+Run these commands from the project root.
+
+| Command | Description |
+|---|---|
+| `npm run dev:client` | Start the frontend development server |
+| `npm run dev:server` | Start the backend development server |
+| `npm run build` | Build frontend and backend |
+| `npm run build:client` | Build frontend only |
+| `npm run build:server` | Build backend only |
+| `npm run lint` | Run ESLint on both projects |
+| `npm run lint:client` | Run frontend ESLint |
+| `npm run lint:server` | Run backend ESLint |
+| `npm start` | Start the backend in production |
+
+## API overview
+
+The backend provides endpoints for:
+
+- User registration and authentication.
+- Retrieving the authenticated user's profile.
+- Listing courses and accessing lessons.
+- Retrieving and creating student progress.
+- Submitting exercise attempts.
+- Deleting the authenticated user's progress.
+
+Protected endpoints require a valid JWT sent through the `Authorization` header as a Bearer token.
+
+## Security
+
+- Passwords are hashed using bcryptjs.
+- Authentication is handled with JWT.
+- Protected routes require authentication.
+- Student progress is associated with the authenticated user.
+- Request data is validated with Zod.
+- Login and registration endpoints use rate limiting.
+- Correct exercise answers are not exposed through lesson responses.
+
+## Deployment
+
+**Frontend:** To be added after deployment.
+
+**Backend API:** To be added after deployment.
+
+**Database:** MongoDB Atlas.
+
+## Author
+
+Developed as a TripleTen Full Stack Developer final project.

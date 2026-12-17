@@ -24,6 +24,14 @@ app.use(
 
 app.use(express.json());
 
+// Estado del servidor
+app.get('/health', (_req, res) => {
+  res.status(200).json({
+    status: 'ok',
+    message: 'El servidor está funcionando correctamente.',
+  });
+});
+
 // Rutas de autenticación
 app.use(authRoutes);
 
