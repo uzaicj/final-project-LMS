@@ -1,31 +1,47 @@
-# English LMS – Learning Management System
+# English LMS – Plataforma de aprendizaje de inglés
 
-A full-stack English Learning Management System designed to help students learn English through structured courses, interactive lessons, vocabulary activities, and exercises.
+## Descripción
 
-## Project overview
+English LMS es una aplicación web full stack diseñada para facilitar el aprendizaje del inglés mediante cursos estructurados en lecciones y ejercicios interactivos.
 
-English LMS is an educational web application where students can explore English courses, access lessons after signing in, complete exercises, and track their learning progress.
+La plataforma permite a los estudiantes explorar el catálogo de cursos, consultar su contenido, realizar ejercicios y dar seguimiento a su progreso. Cada usuario cuenta con una cuenta personal y sus avances se almacenan de forma independiente.
 
-The platform includes public course information and private student features. Each student has an individual account and their progress is kept separate from other users.
+Este proyecto fue desarrollado como proyecto final del programa de Desarrollo Web Full Stack de TripleTen.
 
-## Features
+## Funcionalidades principales
 
-### Public features
-- Home page with an introduction to the platform.
-- Course catalog.
-- Course details.
-- About page.
-- User registration and login.
+### Acceso público
+- Página de inicio con información de la plataforma.
+- Catálogo de cursos.
+- Vista detallada de cada curso.
+- Página informativa sobre el proyecto.
+- Consulta de vocabulario en inglés mediante Free Dictionary API.
 
-### Student features
-- Protected access to lessons.
-- Interactive exercises with automatic evaluation.
-- Vocabulary lookup using the Free Dictionary API.
-- Personal dashboard.
-- Tracking of completed lessons and exercise attempts.
-- Individual student progress.
+### Registro y autenticación
+- Creación de cuentas de usuario.
+- Inicio y cierre de sesión.
+- Autenticación mediante JSON Web Tokens (JWT).
+- Protección de rutas privadas.
+- Recuperación de sesión al volver a cargar la aplicación.
 
-## Technologies
+### Área del estudiante
+- Acceso a las lecciones de los cursos.
+- Visualización del contenido educativo.
+- Ejercicios interactivos de opción múltiple.
+- Evaluación automática de las respuestas.
+- Visualización de resultados y porcentaje de calificación.
+- Registro de intentos y lecciones completadas.
+- Consulta del progreso personal.
+
+### Seguridad
+- Contraseñas protegidas mediante hash con bcrypt.
+- Validación de datos en el servidor.
+- Rutas privadas protegidas mediante JWT.
+- Separación del progreso de cada usuario.
+- Las respuestas correctas de los ejercicios no se exponen al cliente.
+- Manejo centralizado de errores y limitación de intentos de autenticación.
+
+## Tecnologías utilizadas
 
 ### Frontend
 - React
@@ -33,6 +49,7 @@ The platform includes public course information and private student features. Ea
 - Vite
 - React Router
 - CSS
+- Context API para la gestión de autenticación.
 
 ### Backend
 - Node.js
@@ -43,156 +60,186 @@ The platform includes public course information and private student features. Ea
 - JSON Web Tokens (JWT)
 - bcryptjs
 - Zod
+- express-rate-limit
 
-### External API
-- [Free Dictionary API](https://dictionaryapi.dev/)
+### Servicios externos
+- MongoDB Atlas para alojar la base de datos.
+- Free Dictionary API para consultar definiciones de palabras en inglés.
+- Vercel para el despliegue del frontend y backend.
 
-## Project structure
+## Arquitectura del proyecto
+
+El proyecto está organizado en dos aplicaciones principales dentro de un mismo repositorio:
 
 ```text
 final-project-LMS/
-├── client/
+│
+├── client/                 # Aplicación frontend
 │   ├── public/
-│   └── src/
-├── server/
-│   └── src/
-├── package.json
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── contexts/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── types/
+│   │   └── ...
+│   └── package.json
+│
+├── server/                 # API backend
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middlewares/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── scripts/
+│   │   └── ...
+│   └── package.json
+│
+├── package.json            # Comandos generales del proyecto
 └── README.md
 ```
 
-## Getting started
+## Instalación y ejecución local
 
-### Requirements
+### Requisitos previos
 
 - Node.js
 - npm
-- MongoDB Atlas account or a MongoDB database.
+- Una cuenta de MongoDB Atlas o una instancia local de MongoDB.
 
-### Installation
-
-Clone the repository:
+### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/uzaicj/final-project-LMS.git
-```
-
-Enter the project directory:
-
-```bash
 cd final-project-LMS
 ```
 
-Install frontend dependencies:
+### 2. Instalar las dependencias
+
+Desde la carpeta raíz del proyecto:
 
 ```bash
-cd client
-npm install
+npm install --prefix client
+npm install --prefix server
 ```
 
-Install backend dependencies:
+### 3. Configurar las variables de entorno
 
-```bash
-cd ../server
-npm install
-```
-
-### Environment variables
-
-Create a `.env` file inside the `server` directory using `.env.example` as a reference.
-
-Required backend variables:
+Crear un archivo `.env` dentro de la carpeta `server/`:
 
 ```env
 PORT=3001
 NODE_ENV=development
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
+MONGODB_URI=tu_uri_de_mongodb
+JWT_SECRET=tu_secreto_jwt
 CLIENT_URL=http://localhost:5173
 ```
 
-Create a `.env` file inside the `client` directory with:
+Crear un archivo `.env` dentro de `client/`:
 
 ```env
 VITE_API_URL=http://localhost:3001
 ```
 
-Do not commit `.env` files or expose credentials in the repository.
+Sustituye los valores de ejemplo por tus propias credenciales y direcciones.
 
-### Running locally
+**Importante:** los archivos `.env` contienen información privada y no deben subirse al repositorio.
 
-Open two terminals from the project root.
+### 4. Ejecutar el backend
 
-Start the backend:
+Desde la raíz del proyecto:
 
 ```bash
 npm run dev:server
 ```
 
-Start the frontend:
+El servidor estará disponible en:
+
+```text
+http://localhost:3001
+```
+
+Para comprobar que funciona, visita:
+
+```text
+http://localhost:3001/health
+```
+
+### 5. Ejecutar el frontend
+
+En otra terminal, desde la raíz:
 
 ```bash
 npm run dev:client
 ```
 
-The frontend will be available at:
+Vite iniciará la aplicación y mostrará la dirección local, normalmente:
 
-`http://localhost:5173`
+```text
+http://localhost:5173
+```
 
-The backend will be available at:
+### 6. Cargar los datos iniciales
 
-`http://localhost:3001`
+Desde la carpeta `server/`, ejecuta:
 
-Health check:
+```bash
+npm run seed
+```
 
-`http://localhost:3001/health`
+Este comando carga los cursos, las lecciones y los ejercicios iniciales en la base de datos configurada.
 
-## Available scripts
+## Scripts disponibles
 
-Run these commands from the project root.
+Desde la raíz del proyecto:
 
-| Command | Description |
+| Comando | Descripción |
 |---|---|
-| `npm run dev:client` | Start the frontend development server |
-| `npm run dev:server` | Start the backend development server |
-| `npm run build` | Build frontend and backend |
-| `npm run build:client` | Build frontend only |
-| `npm run build:server` | Build backend only |
-| `npm run lint` | Run ESLint on both projects |
-| `npm run lint:client` | Run frontend ESLint |
-| `npm run lint:server` | Run backend ESLint |
-| `npm start` | Start the backend in production |
+| `npm run dev:client` | Inicia el frontend. |
+| `npm run dev:server` | Inicia el backend. |
+| `npm run build:client` | Construye el frontend. |
+| `npm run build:server` | Compila el backend. |
+| `npm run build` | Construye ambas aplicaciones. |
+| `npm run lint:client` | Ejecuta ESLint en el frontend. |
+| `npm run lint:server` | Ejecuta ESLint en el backend. |
+| `npm run lint` | Ejecuta ESLint en ambas aplicaciones. |
+| `npm start` | Inicia el servidor mediante el script de producción. |
 
-## API overview
+## API y persistencia de datos
 
-The backend provides endpoints for:
+El backend proporciona una API REST para gestionar la autenticación, los cursos, las lecciones y el progreso de los estudiantes.
 
-- User registration and authentication.
-- Retrieving the authenticated user's profile.
-- Listing courses and accessing lessons.
-- Retrieving and creating student progress.
-- Submitting exercise attempts.
-- Deleting the authenticated user's progress.
+Entre las operaciones principales se encuentran:
 
-Protected endpoints require a valid JWT sent through the `Authorization` header as a Bearer token.
+- Registro e inicio de sesión.
+- Consulta del perfil del usuario autenticado.
+- Consulta de cursos y lecciones.
+- Consulta y creación del progreso del estudiante.
+- Registro de intentos de ejercicios.
+- Eliminación del registro de progreso del usuario autenticado.
 
-## Security
+La información se almacena en MongoDB mediante Mongoose.
 
-- Passwords are hashed using bcryptjs.
-- Authentication is handled with JWT.
-- Protected routes require authentication.
-- Student progress is associated with the authenticated user.
-- Request data is validated with Zod.
-- Login and registration endpoints use rate limiting.
-- Correct exercise answers are not exposed through lesson responses.
+El modelo de progreso está asociado a un usuario, de modo que cada estudiante consulta y modifica únicamente sus propios avances.
 
-## Deployment
+## Despliegue
 
-**Frontend:** To be added after deployment.
+La aplicación se despliega utilizando Vercel y MongoDB Atlas.
 
-**Backend API:** To be added after deployment.
+**Frontend:**  
+[URL pública del frontend – pendiente de despliegue]
 
-**Database:** MongoDB Atlas.
+**API backend:**  
+[URL pública del backend – pendiente de despliegue]
 
-## Author
+**Base de datos:**  
+MongoDB Atlas.
 
-Developed as a TripleTen Full Stack Developer final project.
+Las direcciones públicas definitivas se agregarán una vez completado y verificado el despliegue.
+
+## Autor
+
+Proyecto desarrollado como parte del programa de Desarrollo Web Full Stack de TripleTen.
+
