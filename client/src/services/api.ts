@@ -41,16 +41,34 @@ export class Api {
     path: string,
     options: RequestInit = {},
   ): Promise<T> {
-    const response = await fetch(`${this._baseUrl}${path}`, {
-      ...options,
-      headers: this.getHeaders(options.headers),
-    });
+    let response: Response;
+
+    try {
+      response = await fetch(`${this._baseUrl}${path}`, {
+        ...options,
+        headers: this.getHeaders(options.headers),
+      });
+    } catch {
+      throw new ApiError(
+        "No pudimos conectar con el servidor. Comprueba tu conexión e inténtalo nuevamente.",
+        0,
+      );
+    }
 
     if (response.status === 204) {
       return undefined as T;
     }
 
-    const data: unknown = await response.json();
+    let data: unknown;
+
+    try {
+      data = await response.json();
+    } catch {
+      throw new ApiError(
+        "El servidor devolvió una respuesta que no pudimos procesar.",
+        response.status,
+      );
+    }
 
     if (!response.ok) {
       const message =
