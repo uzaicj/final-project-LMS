@@ -8,6 +8,19 @@ La plataforma permite a los estudiantes explorar el catálogo de cursos, consult
 
 Este proyecto fue desarrollado como proyecto final del programa de Desarrollo Web Full Stack de TripleTen.
 
+## Aplicación desplegada
+
+**Frontend:**  
+https://final-project-lms-client.vercel.app/
+
+**API backend:**  
+https://english-lms-api.vercel.app/
+
+**Estado de la API:**  
+https://english-lms-api.vercel.app/health
+
+**Base de datos:** MongoDB Atlas.
+
 ## Funcionalidades principales
 
 ### Acceso público
@@ -84,6 +97,7 @@ final-project-LMS/
 │   │   ├── services/
 │   │   ├── types/
 │   │   └── ...
+│   ├── vercel.json         # Configuración de rutas SPA en Vercel
 │   └── package.json
 │
 ├── server/                 # API backend
@@ -183,63 +197,4 @@ http://localhost:5173
 
 ### 6. Cargar los datos iniciales
 
-Desde la carpeta `server/`, ejecuta:
-
-```bash
-npm run seed
-```
-
-Este comando carga los cursos, las lecciones y los ejercicios iniciales en la base de datos configurada.
-
-## Scripts disponibles
-
-Desde la raíz del proyecto:
-
-| Comando | Descripción |
-|---|---|
-| `npm run dev:client` | Inicia el frontend. |
-| `npm run dev:server` | Inicia el backend. |
-| `npm run build:client` | Construye el frontend. |
-| `npm run build:server` | Compila el backend. |
-| `npm run build` | Construye ambas aplicaciones. |
-| `npm run lint:client` | Ejecuta ESLint en el frontend. |
-| `npm run lint:server` | Ejecuta ESLint en el backend. |
-| `npm run lint` | Ejecuta ESLint en ambas aplicaciones. |
-| `npm start` | Inicia el servidor mediante el script de producción. |
-
-## API y persistencia de datos
-
-El backend proporciona una API REST para gestionar la autenticación, los cursos, las lecciones y el progreso de los estudiantes.
-
-Entre las operaciones principales se encuentran:
-
-- Registro e inicio de sesión.
-- Consulta del perfil del usuario autenticado.
-- Consulta de cursos y lecciones.
-- Consulta y creación del progreso del estudiante.
-- Registro de intentos de ejercicios.
-- Eliminación del registro de progreso del usuario autenticado.
-
-La información se almacena en MongoDB mediante Mongoose.
-
-El modelo de progreso está asociado a un usuario, de modo que cada estudiante consulta y modifica únicamente sus propios avances.
-
-## Despliegue
-
-La aplicación se despliega utilizando Vercel y MongoDB Atlas.
-
-**Frontend:**  
-[URL pública del frontend – pendiente de despliegue]
-
-**API backend:**  
-[URL pública del backend – pendiente de despliegue]
-
-**Base de datos:**  
-MongoDB Atlas.
-
-Las direcciones públicas definitivas se agregarán una vez completado y verificado el despliegue.
-
-## Autor
-
-Proyecto desarrollado como parte del programa de Desarrollo Web Full Stack de TripleTen.
-
+Desde la carpeta `server/`, ejecut
