@@ -1,16 +1,52 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import { courses } from '../../data/courses';
+import api from '../../services/api';
 import CourseCard from '../../components/CourseCard/CourseCard';
-import type { Course } from '../../types/course';
+import type { Course, CourseLevel } from '../../types/course';
 
 import './courses.css';
 
-type CoursesFilter = Course['level'] | 'all';
+type CoursesFilter = CourseLevel | 'all';
 
 function Courses() {
-  const [selectedLevel, setSelectedLevel] = useState<CoursesFilter>('all');
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [selectedLevel, setSelectedLevel] =
+    useState<CoursesFilter>('all');
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let isActive = true;
+
+    const fetchCourses = async () => {
+      try {
+        const response = await api.request<{ courses: Course[] }>('/courses');
+
+        if (isActive) {
+          setCourses(response.courses);
+        }
+      } catch (error) {
+        if (isActive) {
+          setError(
+            error instanceof Error
+              ? error.message
+              : 'No fue posible cargar los cursos.',
+          );
+        }
+      } finally {
+        if (isActive) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    void fetchCourses();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   const filteredCourses =
     selectedLevel === 'all'
@@ -52,7 +88,11 @@ function Courses() {
           </select>
         </div>
 
-        {filteredCourses.length > 0 ? (
+        {isLoading ? (
+          <p role="status">Cargando cursos...</p>
+        ) : error ? (
+          <p role="alert">{error}</p>
+        ) : filteredCourses.length > 0 ? (
           <div className="courses__list">
             {filteredCourses.map((course) => (
               <CourseCard key={course._id} course={course} />

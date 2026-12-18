@@ -1,109 +1,200 @@
-# English Learning Management System (LMS)
+# English LMS – Plataforma de aprendizaje de inglés
 
-## Descripción del proyecto
+## Descripción
 
-English LMS es una plataforma web de aprendizaje de inglés diseñada para que los estudiantes puedan acceder a cursos, estudiar lecciones, practicar vocabulario y resolver ejercicios interactivos.
+English LMS es una aplicación web full stack diseñada para facilitar el aprendizaje del inglés mediante cursos estructurados en lecciones y ejercicios interactivos.
 
-El proyecto busca ofrecer un entorno de aprendizaje sencillo y accesible, en el que los estudiantes puedan consultar su progreso y dar seguimiento a las lecciones completadas.
+La plataforma permite a los estudiantes explorar el catálogo de cursos, consultar su contenido, realizar ejercicios y dar seguimiento a su progreso. Cada usuario cuenta con una cuenta personal y sus avances se almacenan de forma independiente.
 
-Esta aplicación se desarrolla como proyecto final del programa Full Stack Developer de TripleTen.
+Este proyecto fue desarrollado como proyecto final del programa de Desarrollo Web Full Stack de TripleTen.
 
-## Objetivo
+## Aplicación desplegada
 
-Desarrollar una aplicación web Full Stack que permita gestionar una experiencia básica de aprendizaje de inglés mediante cursos, lecciones, ejercicios y seguimiento del progreso individual de cada estudiante.
+**Frontend:**  
+https://final-project-lms-client.vercel.app/
 
-## Funcionalidades principales del MVP
+**API backend:**  
+https://english-lms-api.vercel.app/
 
-- **Registro e inicio de sesión:** creación de cuentas y autenticación de estudiantes.
-- **Catálogo de cursos:** consulta pública de los cursos disponibles.
-- **Detalle de cursos:** descripción, nivel, objetivos y lista de lecciones.
-- **Lecciones:** acceso a contenido educativo estructurado para estudiantes autenticados.
-- **Vocabulario:** consulta de definiciones, pronunciación, ejemplos y audio cuando esté disponible.
-- **Ejercicios interactivos:** resolución de preguntas de opción múltiple y consulta de resultados.
-- **Seguimiento del progreso:** registro de lecciones completadas y resultados de ejercicios.
-- **Perfil del estudiante:** consulta de la información personal de la cuenta.
-- **Diseño responsive:** adaptación de la interfaz a diferentes tamaños de pantalla.
-- **Sobre el autor:** página informativa acerca del desarrollador.
+**Estado de la API:**  
+https://english-lms-api.vercel.app/health
 
-## Tecnologías
+**Base de datos:** MongoDB Atlas.
+
+## Funcionalidades principales
+
+### Acceso público
+- Página de inicio con información de la plataforma.
+- Catálogo de cursos.
+- Vista detallada de cada curso.
+- Página informativa sobre el proyecto.
+- Consulta de vocabulario en inglés mediante Free Dictionary API.
+
+### Registro y autenticación
+- Creación de cuentas de usuario.
+- Inicio y cierre de sesión.
+- Autenticación mediante JSON Web Tokens (JWT).
+- Protección de rutas privadas.
+- Recuperación de sesión al volver a cargar la aplicación.
+
+### Área del estudiante
+- Acceso a las lecciones de los cursos.
+- Visualización del contenido educativo.
+- Ejercicios interactivos de opción múltiple.
+- Evaluación automática de las respuestas.
+- Visualización de resultados y porcentaje de calificación.
+- Registro de intentos y lecciones completadas.
+- Consulta del progreso personal.
+
+### Seguridad
+- Contraseñas protegidas mediante hash con bcrypt.
+- Validación de datos en el servidor.
+- Rutas privadas protegidas mediante JWT.
+- Separación del progreso de cada usuario.
+- Las respuestas correctas de los ejercicios no se exponen al cliente.
+- Manejo centralizado de errores y limitación de intentos de autenticación.
+
+## Tecnologías utilizadas
 
 ### Frontend
 - React
 - TypeScript
 - Vite
 - React Router
+- CSS
+- Context API para la gestión de autenticación.
 
 ### Backend
 - Node.js
 - Express
 - TypeScript
-
-### Base de datos
 - MongoDB
 - Mongoose
-
-### Autenticación y seguridad
 - JSON Web Tokens (JWT)
-- bcrypt
-- Validación de datos en tiempo de ejecución
+- bcryptjs
+- Zod
+- express-rate-limit
 
-### API externa
-- [Free Dictionary API](https://api.dictionaryapi.dev/)
+### Servicios externos
+- MongoDB Atlas para alojar la base de datos.
+- Free Dictionary API para consultar definiciones de palabras en inglés.
+- Vercel para el despliegue del frontend y backend.
 
-### Herramientas de desarrollo
-- Git
-- GitHub
-- npm
+## Arquitectura del proyecto
 
-## Estructura del proyecto
-
-El repositorio está organizado en dos aplicaciones principales:
+El proyecto está organizado en dos aplicaciones principales dentro de un mismo repositorio:
 
 ```text
 final-project-LMS/
-├── client/
-│   └── src/
-│       ├── components/
-│       ├── pages/
-│       ├── contexts/
-│       ├── hooks/
-│       ├── services/
-│       └── types/
 │
-├── server/
-│   └── src/
-│       ├── controllers/
-│       ├── models/
-│       ├── routes/
-│       ├── middlewares/
-│       └── services/
+├── client/                 # Aplicación frontend
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── contexts/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── types/
+│   │   └── ...
+│   ├── vercel.json         # Configuración de rutas SPA en Vercel
+│   └── package.json
 │
-├── README.md
-├── CONTRIBUTING.md
-└── .gitignore
+├── server/                 # API backend
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middlewares/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── scripts/
+│   │   └── ...
+│   └── package.json
+│
+├── package.json            # Comandos generales del proyecto
+└── README.md
 ```
 
-### Frontend (`client/`)
+## Instalación y ejecución local
 
-Contiene la aplicación React, las páginas, los componentes reutilizables, los contextos, los hooks, los servicios y los tipos utilizados en la interfaz.
+### Requisitos previos
 
-### Backend (`server/`)
+- Node.js
+- npm
+- Una cuenta de MongoDB Atlas o una instancia local de MongoDB.
 
-Contiene el servidor Express, los modelos de datos, las rutas, los controladores, los middlewares y los servicios encargados de la lógica de negocio.
+### 1. Clonar el repositorio
 
-## Roles de usuario
+```bash
+git clone https://github.com/uzaicj/final-project-LMS.git
+cd final-project-LMS
+```
 
-La aplicación contempla dos tipos de acceso:
+### 2. Instalar las dependencias
 
-- **Visitante:** puede consultar la página principal, el catálogo de cursos, los detalles de los cursos y la información del autor. También puede registrarse e iniciar sesión.
-- **Estudiante:** además de las funcionalidades públicas, puede acceder a las lecciones, realizar ejercicios, consultar vocabulario y revisar su progreso y perfil personal.
+Desde la carpeta raíz del proyecto:
 
-## Estado del proyecto
+```bash
+npm install --prefix client
+npm install --prefix server
+```
 
-El proyecto se encuentra en fase de desarrollo como parte del proyecto final Full Stack de TripleTen.
+### 3. Configurar las variables de entorno
 
-Las funcionalidades, tecnologías y estructura descritas corresponden al alcance planificado del MVP y podrán actualizarse conforme avance la implementación.
+Crear un archivo `.env` dentro de la carpeta `server/`:
 
-## Autor
+```env
+PORT=3001
+NODE_ENV=development
+MONGODB_URI=tu_uri_de_mongodb
+JWT_SECRET=tu_secreto_jwt
+CLIENT_URL=http://localhost:5173
+```
 
-Proyecto desarrollado como parte del programa Full Stack Developer de TripleTen.
+Crear un archivo `.env` dentro de `client/`:
+
+```env
+VITE_API_URL=http://localhost:3001
+```
+
+Sustituye los valores de ejemplo por tus propias credenciales y direcciones.
+
+**Importante:** los archivos `.env` contienen información privada y no deben subirse al repositorio.
+
+### 4. Ejecutar el backend
+
+Desde la raíz del proyecto:
+
+```bash
+npm run dev:server
+```
+
+El servidor estará disponible en:
+
+```text
+http://localhost:3001
+```
+
+Para comprobar que funciona, visita:
+
+```text
+http://localhost:3001/health
+```
+
+### 5. Ejecutar el frontend
+
+En otra terminal, desde la raíz:
+
+```bash
+npm run dev:client
+```
+
+Vite iniciará la aplicación y mostrará la dirección local, normalmente:
+
+```text
+http://localhost:5173
+```
+
+### 6. Cargar los datos iniciales
+
+Desde la carpeta `server/`, ejecut
