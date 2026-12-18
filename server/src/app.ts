@@ -2,6 +2,9 @@
 import dotenv from 'dotenv';
 import express from 'express';
 import cors from 'cors';
+import mongoose from 'mongoose';
+
+import connectDatabase from './config/database.js';
 
 import authRoutes from './routes/authRoutes.js';
 import userRoutes from './routes/userRoutes.js';
@@ -16,6 +19,8 @@ dotenv.config();
 
 const app = express();
 
+app.set('trust proxy', 1);
+
 app.use(
   cors({
     origin: process.env.CLIENT_URL,
@@ -23,6 +28,34 @@ app.use(
 );
 
 app.use(express.json());
+
+// Reutilizar la conexión a MongoDB entre solicitudes.
+let databaseConnection: Promise<void> | null = null;
+
+async function ensureDatabaseConnection(): Promise<void> {
+  if (mongoose.connection.readyState === 1) {
+    return;
+  }
+
+  if (!databaseConnection) {
+    databaseConnection = connectDatabase().catch((error: unknown) => {
+      databaseConnection = null;
+      throw error;
+    });
+  }
+
+  await databaseConnection;
+}
+
+// Conectar a MongoDB antes de atender las solicitudes.
+app.use(async (_req, _res, next) => {
+  try {
+    await ensureDatabaseConnection();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 // Estado del servidor
 app.get('/health', (_req, res) => {
