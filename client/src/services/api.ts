@@ -1,4 +1,3 @@
-
 import type { ApiOptions } from "../types/api";
 
 export class ApiError extends Error {
@@ -86,7 +85,9 @@ export class Api {
   }
 }
 
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
+const API_URL =
+  import.meta.env.VITE_API_URL ??
+  "https://english-lms-api.vercel.app";
 
 const api = new Api({
   baseUrl: API_URL,
