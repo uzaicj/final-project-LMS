@@ -1,13 +1,51 @@
 
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import { courses } from '../../data/courses';
+import api from '../../services/api';
 import CourseCard from '../../components/CourseCard/CourseCard';
 import VocabularySearch from '../../components/VocabularySearch/VocabularySearch';
+import type { Course } from '../../types/course';
 
 import './home.css';
 
 function Home() {
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let isActive = true;
+
+    const fetchCourses = async () => {
+      try {
+        const response = await api.request<{ courses: Course[] }>('/courses');
+
+        if (isActive) {
+          setCourses(response.courses.slice(0, 2));
+        }
+      } catch (error) {
+        if (isActive) {
+          setError(
+            error instanceof Error
+              ? error.message
+              : 'No fue posible cargar los cursos.',
+          );
+        }
+      } finally {
+        if (isActive) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    void fetchCourses();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
   return (
     <main className="home">
       {/* Sección principal */}
@@ -83,11 +121,17 @@ function Home() {
             habilidades en inglés.
           </p>
 
-          <div className="home__courses-grid">
-            {courses.slice(0, 2).map((course) => (
-              <CourseCard key={course._id} course={course} />
-            ))}
-          </div>
+          {isLoading ? (
+            <p role="status">Cargando cursos...</p>
+          ) : error ? (
+            <p role="alert">{error}</p>
+          ) : (
+            <div className="home__courses-grid">
+              {courses.map((course) => (
+                <CourseCard key={course._id} course={course} />
+              ))}
+            </div>
+          )}
 
           <Link className="home__courses-link" to="/courses">
             Ver todos los cursos

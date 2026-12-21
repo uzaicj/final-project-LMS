@@ -1,0 +1,43 @@
+[
+  {
+    "courseKey": "a1-foundations",
+    "title": "English Foundations",
+    "description": "Da tus primeros pasos en inglés: saluda, preséntate y habla de ti y de tu día a día.",
+    "level": "A1",
+    "objectives": [
+      "Saludar, presentarte y despedirte en conversaciones sencillas.",
+      "Dar y pedir información personal básica con el verbo to be.",
+      "Usar números, días de la semana y vocabulario de objetos cotidianos."
+    ],
+    "imageUrl": "/images/english-foundations-a1.jpg",
+    "lessons": []
+  },
+  {
+    "courseKey": "a2-everyday",
+    "title": "Everyday English",
+    "description": "Usa el inglés en situaciones reales: cuenta tu rutina, habla del pasado y haz compras o pedidos.",
+    "level": "A2",
+    "objectives": [
+      "Describir rutinas y hábitos con el presente simple.",
+      "Narrar actividades terminadas con el pasado simple.",
+      "Pedir comida y productos con expresiones amables.",
+      "Preguntar precios y responder en una tienda."
+    ],
+    "imageUrl": "/images/everyday-english-a2.jpg",
+    "lessons": []
+  },
+  {
+    "courseKey": "b1-professional",
+    "title": "English for Professional Communication",
+    "description": "Comunícate con seguridad en el trabajo: escribe correos, participa en reuniones y habla de tu experiencia.",
+    "level": "B1",
+    "objectives": [
+      "Redactar correos formales con saludos, peticiones y despedidas adecuadas.",
+      "Dar opiniones y expresar desacuerdo con cortesía en una reunión.",
+      "Hacer sugerencias y pedir aclaraciones en el trabajo.",
+      "Describir tu experiencia laboral con el presente perfecto y el pasado simple."
+    ],
+    "imageUrl": "/images/english-for-professional-communication-b1.jpg",
+    "lessons": []
+  }
+]
