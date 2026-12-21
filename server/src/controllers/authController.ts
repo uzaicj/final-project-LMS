@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken';
 import type { RequestHandler } from 'express';
 
 import User from '../models/User.js';
+import JWT_SECRET from '../config/jwt.js';
 
 // Registro
 export const signup: RequestHandler = async (req, res, next) => {
@@ -68,12 +69,6 @@ export const signin: RequestHandler = async (req, res, next) => {
     }
 
     // Generar el token JWT
-    const JWT_SECRET = process.env.JWT_SECRET;
-
-    if (!JWT_SECRET) {
-      throw new Error('JWT_SECRET no está definida.');
-    }
-
     const token = jwt.sign(
       { _id: user._id.toString() },
       JWT_SECRET,
@@ -92,3 +87,4 @@ export const signin: RequestHandler = async (req, res, next) => {
     next(error);
   }
 };
+

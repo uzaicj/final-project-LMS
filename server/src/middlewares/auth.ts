@@ -2,6 +2,8 @@
 import type { RequestHandler } from 'express';
 import jwt from 'jsonwebtoken';
 
+import JWT_SECRET from '../config/jwt.js';
+
 export const auth: RequestHandler = (req, res, next) => {
   const authHeader = req.headers.authorization;
 
@@ -21,12 +23,6 @@ export const auth: RequestHandler = (req, res, next) => {
         statusCode: 401,
       }),
     );
-  }
-
-  const JWT_SECRET = process.env.JWT_SECRET;
-
-  if (!JWT_SECRET) {
-    return next(new Error('JWT_SECRET is not defined.'));
   }
 
   try {
