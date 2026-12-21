@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
 
+import connectDatabase from '../config/database.js';
 import Course from '../models/Course.js';
 import Lesson from '../models/Lesson.js';
 
@@ -45,13 +46,7 @@ async function readJson<T>(fileName: string): Promise<T> {
 }
 
 async function seedDatabase(): Promise<void> {
-  const mongoUri = process.env.MONGODB_URI;
-
-  if (!mongoUri) {
-    throw new Error('MONGODB_URI no está configurada.');
-  }
-
-  await mongoose.connect(mongoUri);
+  await connectDatabase();
   console.log('Conectado a MongoDB.');
 
   try {
